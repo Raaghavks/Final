@@ -1,0 +1,15 @@
+<div class="sidebar d-none d-md-block">
+    <h5 class="mb-4 text-primary px-3"><i class="fa-regular fa-id-badge"></i> Citizen Portal</h5>
+    <a href="/citizen_dashboard" class="nav-item-custom <%= (typeof activePage !== 'undefined' && activePage === 'dashboard') ? 'active' : '' %>">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+    <a href="/apply_overview" class="nav-item-custom <%= (typeof activePage !== 'undefined' && activePage === 'apply') ? 'active' : '' %>">
+        <i class="fa-solid fa-file-signature"></i> Apply for License
+    </a>
+    <a href="/tracking" class="nav-item-custom <%= (typeof activePage !== 'undefined' && activePage === 'tracking') ? 'active' : '' %>">
+        <i class="fa-solid fa-magnifying-glass-location"></i> Application Tracking
+    </a>
+    <a href="/appointments" class="nav-item-custom <%= (typeof activePage !== 'undefined' && activePage === 'appointments') ? 'active' : '' %>">
+        <i class="fa-regular fa-calendar-check"></i> Appointments
+    </a>
+</div>

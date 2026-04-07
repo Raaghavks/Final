@@ -1,0 +1,80 @@
+<%- include('layout/header') %>
+
+<div class="dashboard-wrapper">
+    <%- include('layout/sidebar', { activePage: 'apply' }) %>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="mb-4">
+            <h2 class="font-weight-bold mb-1">Service Information</h2>
+            <p class="text-muted small">Explore available driving license services and requirements.</p>
+        </div>
+
+        <div class="row">
+            <!-- New License Application -->
+            <div class="col-md-6 mb-4">
+                <div class="glass-panel h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary text-white rounded p-3 me-3">
+                            <i class="fa-solid fa-id-card fa-2x"></i>
+                        </div>
+                        <h4 class="mb-0 fw-bold">New License Application</h4>
+                    </div>
+                    <p class="text-muted small">Start your journey as a driver. Apply for a fresh driving license by providing your basic identity documents.</p>
+                    
+                    <h6 class="fw-bold mt-4 small"><i class="fa-solid fa-list-check text-primary me-2"></i>Required Documents:</h6>
+                    <ul class="list-group list-group-flush mb-4 bg-transparent">
+                        <li class="list-group-item bg-transparent px-0 border-0 py-1 small">
+                            <i class="fa-solid fa-camera text-primary me-2"></i> Passport-size Photo
+                        </li>
+                        <li class="list-group-item bg-transparent px-0 border-0 py-1 small">
+                            <i class="fa-solid fa-id-card text-primary me-2"></i> Aadhaar Card
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- License Renewal -->
+            <div class="col-md-6 mb-4">
+                <div class="glass-panel h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-info text-white rounded p-3 me-3">
+                            <i class="fa-solid fa-rotate fa-2x"></i>
+                        </div>
+                        <h4 class="mb-0 fw-bold">License Renewal</h4>
+                    </div>
+                    <p class="text-muted small">Extend the validity of your existing driving license before it expires to continue driving legally.</p>
+                    
+                    <h6 class="fw-bold mt-4 small"><i class="fa-solid fa-list-check text-info me-2"></i>Required Documents:</h6>
+                    <ul class="list-group list-group-flush mb-4 bg-transparent">
+                        <li class="list-group-item bg-transparent px-0 border-0 py-1 small">
+                            <i class="fa-solid fa-address-card text-info me-2"></i> Previous Driving License
+                        </li>
+                        <li class="list-group-item bg-transparent px-0 border-0 py-1 small">
+                            <i class="fa-solid fa-id-card text-info me-2"></i> Aadhaar Card
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unified Unified Action Button -->
+        <div class="row justify-content-center mt-2">
+            <div class="col-md-8">
+                <div class="glass-panel text-center py-4 border-primary border-top border-4">
+                    <div class="mb-3">
+                        <h5 class="fw-bold">Ready to Start Your Application?</h5>
+                        <p class="text-muted small mb-3">Click the button below to proceed with your license application or renewal.</p>
+                    </div>
+                    <div class="d-grid gap-3 col-lg-8 mx-auto">
+                        <a href="/license_application" class="btn btn-primary-custom btn-lg py-3 shadow-sm rounded-pill animate-fade-in">
+                            <i class="fa-solid fa-pen-nib me-2"></i> Click here to Apply or Renew
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('layout/footer') %>

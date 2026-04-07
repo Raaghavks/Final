@@ -1,0 +1,18 @@
+﻿Server:  UnKnown
+Address:  172.16.16.16
+
+_mongodb._tcp.cluster0.owpcgfm.mongodb.net	SRV service location:
+	  priority       = 0
+	  weight         = 0
+	  port           = 27017
+	  svr hostname   = ac-gztdaj5-shard-00-00.owpcgfm.mongodb.net
+_mongodb._tcp.cluster0.owpcgfm.mongodb.net	SRV service location:
+	  priority       = 0
+	  weight         = 0
+	  port           = 27017
+	  svr hostname   = ac-gztdaj5-shard-00-01.owpcgfm.mongodb.net
+_mongodb._tcp.cluster0.owpcgfm.mongodb.net	SRV service location:
+	  priority       = 0
+	  weight         = 0
+	  port           = 27017
+	  svr hostname   = ac-gztdaj5-shard-00-02.owpcgfm.mongodb.net

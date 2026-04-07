@@ -1,0 +1,126 @@
+<%- include('layout/header') %>
+
+<div class="dashboard-wrapper">
+    <%- include('layout/sidebar', { activePage: 'tracking' }) %>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="mb-4">
+            <h2 class="font-weight-bold mb-1">Application Tracking</h2>
+            <p class="text-muted small">Monitor the real-time status and verification progress of your submissions.</p>
+        </div>
+
+        <!-- Application Progress Stepper -->
+        <div class="glass-panel mb-4 p-4">
+            <h6 class="text-muted mb-4"><i class="fa-solid fa-route"></i> Application Live Tracking</h6>
+            <% 
+                let highestStatus = 1; 
+                if(documents.length > 0) {
+                    const hasApproved = documents.some(d => d.status === 'approved');
+                    const hasPending = documents.some(d => d.status === 'pending');
+                    const hasRejected = documents.some(d => d.status === 'rejected');
+                    
+                    if (appointment && appointment.status === 'completed') highestStatus = 5;
+                    else if (appointment && appointment.status === 'scheduled') highestStatus = 4;
+                    else if (hasApproved) highestStatus = 3;
+                    else if (hasPending || hasRejected) highestStatus = 2; 
+                    else highestStatus = 1; 
+                }
+            %>
+            <div class="stepper-wrapper" style="max-width: 800px;">
+                <div class="stepper-item <%= highestStatus >= 1 ? 'completed' : '' %>">
+                    <div class="step-counter"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <div class="step-name">1. Upload</div>
+                </div>
+                <div class="stepper-item <%= highestStatus >= 2 ? (highestStatus > 2 ? 'completed' : 'active') : '' %>">
+                    <div class="step-counter"><i class="fa-solid fa-qrcode"></i></div>
+                    <div class="step-name">2. DigiLocker Scan</div>
+                </div>
+                <div class="stepper-item <%= highestStatus >= 3 ? (highestStatus > 3 ? 'completed' : 'active') : '' %>">
+                    <div class="step-counter"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="step-name">3. Verification Officer Stage</div>
+                </div>
+                <div class="stepper-item <%= highestStatus >= 4 ? (highestStatus > 4 ? 'completed' : 'active') : '' %>">
+                    <div class="step-counter"><i class="fa-solid fa-building-circle-check"></i></div>
+                    <div class="step-name">4. RTO Review</div>
+                </div>
+                <div class="stepper-item <%= highestStatus >= 5 ? 'completed' : '' %>">
+                    <div class="step-counter"><i class="fa-solid fa-id-card"></i></div>
+                    <div class="step-name">5. License Issued</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents List -->
+        <div class="glass-panel">
+            <h5 class="mb-3"><i class="fa-solid fa-layer-group text-primary"></i> Document Pipeline Tracker</h5>
+            
+            <% if(documents.length === 0) { %>
+                <div class="text-center py-5">
+                    <i class="fa-regular fa-folder-open fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">No applications found. <a href="/apply_overview">Start an application</a>.</p>
+                </div>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Document Type</th>
+                                <th>Status Tracking</th>
+                                <th>Last Update</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% documents.forEach(doc => { %>
+                                <tr>
+                                    <td class="fw-bold">
+                                        <i class="fa-regular fa-file-pdf text-danger me-2"></i> 
+                                        <%= doc.document_type %>
+                                    </td>
+                                    <td style="width: 40%">
+                                        <% 
+                                            let b_class = '';
+                                            let progress = 50;
+                                            let p_color = 'bg-warning';
+                                            if(doc.status === 'pending') { b_class = 'badge-pending'; progress = 50; }
+                                            if(doc.status === 'approved') { b_class = 'badge-approved'; p_color = 'bg-success'; progress = 100; }
+                                            if(doc.status === 'rejected') { b_class = 'badge-rejected'; p_color = 'bg-danger'; progress = 100; }
+                                        %>
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span class="badge <%= b_class %> rounded-pill text-capitalize" style="font-size: 0.75rem;"><%= doc.status %></span>
+                                            <span class="small text-muted text-end"><%= progress %>%</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar progress-bar-striped <%= doc.status === 'pending' ? 'progress-bar-animated' : '' %> <%= p_color %>" role="progressbar" style="width: <%= progress %>%"></div>
+                                        </div>
+                                    </td>
+                                    <td class="small text-muted">
+                                        <%= new Date(doc.upload_date).toLocaleDateString('en-GB') %>
+                                    </td>
+                                    <td>
+                                        <a href="/<%= doc.file_path %>" target="_blank" class="btn btn-sm btn-outline-custom p-1 px-2">
+                                            <i class="fa-regular fa-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                                <% if(doc.status === 'rejected' && doc.remarks) { %>
+                                    <tr>
+                                        <td colspan="4" class="p-0 border-0">
+                                            <div class="alert alert-warning m-2 p-2 small border-start border-4 border-warning">
+                                                <strong><i class="fa-solid fa-lightbulb text-warning"></i> Fix Required:</strong> 
+                                                <%= doc.remarks %>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <% } %>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('layout/footer') %>

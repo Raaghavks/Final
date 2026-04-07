@@ -1,0 +1,202 @@
+<%- include('layout/header') %>
+
+<div class="dashboard-wrapper">
+    <%- include('layout/sidebar', { activePage: 'apply' }) %>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="mb-4">
+            <h2 class="font-weight-bold mb-1">License Application</h2>
+            <p class="text-muted small">Please submit the required documents for your application.</p>
+        </div>
+
+        <div class="glass-panel mb-4 shadow-sm border-0">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-primary"><i class="fa-solid fa-list-ul me-2"></i>Select Application Type</label>
+                    <select id="applicationType" class="form-select form-control-custom">
+                        <option value="">-- Choose Application Type --</option>
+                        <option value="new">New License</option>
+                        <option value="renewal">License Renewal</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <div id="typeHint" class="text-muted small mt-2 mt-md-4">
+                        <i class="fa-solid fa-circle-info me-1"></i> Selection will update required documents.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Information Section -->
+        <div id="personalInfoSection" class="glass-panel mb-4 shadow-sm border-0 animate-fade-in" style="display:none;">
+            <h5 class="fw-bold text-primary mb-4 border-bottom pb-2">
+                <i class="fa-solid fa-user-pen me-2"></i> Personal Information
+            </h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-muted">Full Name (as per Aadhaar)</label>
+                    <input type="text" class="form-control form-control-custom" placeholder="Enter your full name">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-muted">Age</label>
+                    <input type="number" class="form-control form-control-custom" placeholder="Enter your age">
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small fw-bold text-muted">Permanent Address</label>
+                    <textarea class="form-control form-control-custom" rows="2" placeholder="Enter your complete address"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-muted">District</label>
+                    <input type="text" class="form-control form-control-custom" placeholder="e.g. Erode">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-muted">RTO Zone</label>
+                    <select class="form-select form-control-custom">
+                        <option value="">-- Select Zone --</option>
+                        <option value="erode_north">Erode North</option>
+                        <option value="erode_south">Erode South</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <% if(typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+        <% if(typeof success !== 'undefined' && success) { %>
+            <div class="alert alert-success"><%= success %></div>
+        <% } %>
+
+        <div id="documentForms" style="display:none;">
+            <div class="row">
+                <!-- Document 1 slot -->
+                <div class="col-md-6 mb-4">
+                    <div class="glass-panel">
+                        <h5 class="mb-3"><i class="fa-solid fa-cloud-arrow-up text-primary"></i> <span id="doc1Title">Document 1</span></h5>
+                        <form method="POST" action="/citizen_dashboard/upload" enctype="multipart/form-data" class="uploadForm">
+                            <input type="hidden" name="document_type" id="doc1Type">
+                            <div class="mb-3">
+                                <div class="upload-drop-zone">
+                                    <i class="fa-solid fa-file-arrow-up"></i>
+                                    <h6>Click to upload <span id="doc1Label"></span></h6>
+                                    <input type="file" name="document_file" class="documentFile" accept=".jpg,.jpeg,.png,.pdf" required>
+                                    <div class="fileNameDisplay mt-2 text-primary fw-bold small" style="display:none;"></div>
+                                </div>
+                            </div>
+                            <!-- AI Box -->
+                            <div class="ocrBlock p-3 mb-3 bg-light rounded border border-info" style="display:none;">
+                                <div class="ai-badge mb-2"><i class="fa-solid fa-bolt"></i> AI Smart Analysis</div>
+                                <p class="small text-muted mb-1 ocrStatus">Analyzing...</p>
+                                <textarea name="extracted_text" class="extractedText form-control form-control-sm mt-2" rows="2" readonly></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100 uploadBtn" disabled>
+                                Submit Document
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Document 2 slot -->
+                <div class="col-md-6 mb-4">
+                    <div class="glass-panel">
+                        <h5 class="mb-3"><i class="fa-solid fa-cloud-arrow-up text-primary"></i> <span id="doc2Title">Document 2</span></h5>
+                        <form method="POST" action="/citizen_dashboard/upload" enctype="multipart/form-data" class="uploadForm">
+                            <input type="hidden" name="document_type" id="doc2Type">
+                            <div class="mb-3">
+                                <div class="upload-drop-zone">
+                                    <i class="fa-solid fa-file-arrow-up"></i>
+                                    <h6>Click to upload <span id="doc2Label"></span></h6>
+                                    <input type="file" name="document_file" class="documentFile" accept=".jpg,.jpeg,.png,.pdf" required>
+                                    <div class="fileNameDisplay mt-2 text-primary fw-bold small" style="display:none;"></div>
+                                </div>
+                            </div>
+                            <!-- AI Box -->
+                            <div class="ocrBlock p-3 mb-3 bg-light rounded border border-info" style="display:none;">
+                                <div class="ai-badge mb-2"><i class="fa-solid fa-bolt"></i> AI Smart Analysis</div>
+                                <p class="small text-muted mb-1 ocrStatus">Analyzing...</p>
+                                <textarea name="extracted_text" class="extractedText form-control form-control-sm mt-2" rows="2" readonly></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100 uploadBtn" disabled>
+                                Submit Document
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const applicationType = document.getElementById('applicationType');
+const docForms = document.getElementById('documentForms');
+const doc1Title = document.getElementById('doc1Title');
+const doc1Label = document.getElementById('doc1Label');
+const doc1Type = document.getElementById('doc1Type');
+const doc2Title = document.getElementById('doc2Title');
+const doc2Label = document.getElementById('doc2Label');
+const doc2Type = document.getElementById('doc2Type');
+
+applicationType.addEventListener('change', function() {
+    const personalInfoSection = document.getElementById('personalInfoSection');
+    if(this.value === 'new') {
+        docForms.style.display = 'block';
+        personalInfoSection.style.display = 'block';
+        doc1Title.innerText = 'Passport-size Photo';
+        doc1Label.innerText = 'Passport-size Photo';
+        doc1Type.value = 'Passport Photo';
+        
+        doc2Title.innerText = 'Aadhaar Card';
+        doc2Label.innerText = 'Aadhaar Card';
+        doc2Type.value = 'Aadhaar';
+    } else if(this.value === 'renewal') {
+        docForms.style.display = 'block';
+        personalInfoSection.style.display = 'block';
+        doc1Title.innerText = 'Previous Driving License';
+        doc1Label.innerText = 'Previous Driving License';
+        doc1Type.value = 'Driving Licence Application'; // Using existing type for simplicity
+        
+        doc2Title.innerText = 'Aadhaar Card';
+        doc2Label.innerText = 'Aadhaar Card';
+        doc2Type.value = 'Aadhaar';
+    } else {
+        docForms.style.display = 'none';
+        personalInfoSection.style.display = 'none';
+    }
+});
+
+// Reuse the OCR simulator logic from dashboard
+document.querySelectorAll('.documentFile').forEach((input, index) => {
+    input.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if(!file) return;
+        
+        const card = this.closest('.glass-panel');
+        const nameDisplay = card.querySelector('.fileNameDisplay');
+        const ocrBlock = card.querySelector('.ocrBlock');
+        const ocrStatus = card.querySelector('.ocrStatus');
+        const extractedText = card.querySelector('.extractedText');
+        const uploadBtn = card.querySelector('.uploadBtn');
+        
+        nameDisplay.style.display = 'block';
+        nameDisplay.innerHTML = '<i class="fa-solid fa-file-check"></i> ' + file.name;
+        
+        ocrBlock.style.display = 'block';
+        ocrStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing image clarity and extracting data...';
+        extractedText.value = '';
+        uploadBtn.disabled = true;
+
+        setTimeout(() => {
+            ocrStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Cross-verifying OCR text with profile...';
+            setTimeout(() => {
+                ocrStatus.innerHTML = '<i class="fa-solid fa-check text-success"></i> Extraction Complete!';
+                extractedText.value = '{"docType": "ID", "extracted_name": "<%= user.name %>", "status": "VERIFIED_CONFIDENT"}';
+                uploadBtn.disabled = false;
+            }, 1000);
+        }, 800);
+    });
+});
+</script>
+
+<%- include('layout/footer') %>

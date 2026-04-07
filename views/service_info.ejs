@@ -1,0 +1,110 @@
+<%- include('layout/header') %>
+
+<div class="dashboard-wrapper">
+    <%- include('layout/sidebar', { activePage: 'service_info' }) %>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="mb-4">
+            <h2 class="font-weight-bold mb-1">Service Information</h2>
+            <p class="text-muted">Everything you need to know about getting your Driving License.</p>
+        </div>
+
+        <div class="glass-panel mb-4">
+            <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-road me-2"></i> Licence Application Process</h4>
+            
+            <div class="process-timeline px-4 py-3">
+                <!-- Step 1 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">1</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-file-arrow-up text-primary me-2"></i> Step 1 – Submit Documents</h5>
+                        <p class="text-muted mb-0">The applicant uploads the required documents for licence application through the portal. Secure your identity and eligibility with Aadhaar and other proofs.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">2</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-user-check text-info me-2"></i> Step 2 – Document Verification</h5>
+                        <p class="text-muted mb-0">The uploaded documents are sent to the Verification Officer of the applicant’s zone for verification. Our AI and Officers ensure all details match.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">3</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-calendar-days text-warning me-2"></i> Step 3 – Book Appointment Slot</h5>
+                        <p class="text-muted mb-0">Once the documents are verified, the applicant can book an available appointment slot at the RTO office for the physical test and biometrics.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">4</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-building-flag text-secondary me-2"></i> Step 4 – Visit RTO Office</h5>
+                        <p class="text-muted mb-0">The applicant visits the RTO office at the selected time for in-person verification and driving test (if required by the application type).</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">5</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-stamp text-primary me-2"></i> Step 5 – RTO Approval</h5>
+                        <p class="text-muted mb-0">The RTO officer verifies the applicant's performance and documents on-site and approves the application for license generation.</p>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="process-step position-relative">
+                    <div class="step-number">6</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4 bg-light-success">
+                        <h5 class="fw-bold mb-2 text-success"><i class="fa-solid fa-id-card text-success me-2"></i> Step 6 – Licence Issued</h5>
+                        <p class="text-muted mb-0">After approval, the Driving Licence is generated in the system. You can download the digital copy and wait for the physical version.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guidance Alert -->
+        <div class="alert alert-info border-0 shadow-sm rounded-4 p-4">
+            <h5 class="fw-bold"><i class="fa-solid fa-circle-question me-2"></i> Need Help?</h5>
+            <p class="mb-0">For any questions regarding document requirements or appointment scheduling, please visit our FAQ section or contact the support desk from your nearest RTO zone.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .process-timeline {
+        border-left: 3px dashed #e2e8f0;
+        margin-left: 20px;
+    }
+    .process-step .step-number {
+        position: absolute;
+        left: -40px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 35px;
+        height: 35px;
+        background: var(--primary-color, #2563eb);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        z-index: 1;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .bg-light-success {
+        background-color: #f0fdf4 !important;
+        border-left: 4px solid #16a34a !important;
+    }
+    .x-small { font-size: 0.75rem; }
+</style>
+
+<%- include('layout/footer') %>

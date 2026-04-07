@@ -1,0 +1,89 @@
+<%- include('layout/header') %>
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="glass-panel animate-fade-in p-5">
+                <div class="text-center mb-4">
+                    <i class="fa-solid fa-user-plus fa-3x mb-3 text-primary"></i>
+                    <h3 class="font-weight-bold">Citizen Registration</h3>
+                    <p class="text-muted">Create your Smart Parivahan account today.</p>
+                </div>
+
+                <% if(error) { %>
+                    <div class="alert alert-danger"><i class="fa-solid fa-circle-exclamation"></i> <%= error %></div>
+                <% } %>
+                
+                <% if(success) { %>
+                    <div class="alert alert-success animate-fade-in"><i class="fa-solid fa-circle-check"></i> <%- success %></div>
+                <% } else { %>
+                    <form method="POST" action="/register">
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label text-muted small fw-bold">Full Name (As per Aadhaar)</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" name="name" class="form-control form-control-custom" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-bold">Mobile Number</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-mobile-screen"></i>
+                                    <input type="tel" name="mobile" class="form-control form-control-custom" pattern="[0-9]{10}" title="10 digit mobile number" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small fw-bold">Email Address</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input type="email" name="email" class="form-control form-control-custom" required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label text-muted small fw-bold">Select RTO Zone</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                    <select name="zone" class="form-select form-control-custom" required>
+                                        <option value="Erode South">Erode South</option>
+                                        <option value="Erode North">Erode North</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label text-muted small fw-bold">Aadhaar Number <span class="badge bg-success ms-2">E-KYC Enabled</span></label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-regular fa-id-card"></i>
+                                    <input type="text" name="aadhaar" class="form-control form-control-custom" pattern="[0-9]{12}" title="12 digit Aadhaar number" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mb-4">
+                                <label class="form-label text-muted small fw-bold">Create Password</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-key"></i>
+                                    <input type="password" name="password" minlength="6" class="form-control form-control-custom" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100 py-3 mt-2">
+                            <i class="fa-solid fa-user-check"></i> Register Account
+                        </button>
+                    </form>
+                <% } %>
+
+                <div class="text-center mt-4">
+                    <p class="mb-0 text-muted">Already registered?</p>
+                    <a href="/" class="text-decoration-none fw-bold"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login Here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('layout/footer') %>

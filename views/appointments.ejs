@@ -1,0 +1,129 @@
+<%- include('layout/header') %>
+
+<div class="dashboard-wrapper">
+    <%- include('layout/sidebar', { activePage: 'appointments' }) %>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h2 class="mb-4 font-weight-bold">RTO Appointment Scheduler</h2>
+
+        <% if(error) { %>
+            <div class="alert alert-danger"><i class="fa-solid fa-circle-exclamation"></i> <%- error %></div>
+        <% } %>
+        <% if(success) { %>
+            <div class="alert alert-success animate-fade-in"><i class="fa-solid fa-circle-check"></i> <%- success %></div>
+        <% } %>
+
+        <div class="row">
+            <!-- Booking Panel -->
+            <div class="col-lg-7 mb-4">
+                <div class="glass-panel h-100">
+                    <h5 class="mb-3 border-bottom pb-2"><i class="fa-solid fa-calendar-plus text-primary"></i> Book New Slot</h5>
+                    
+                    <% if(!has_approved) { %>
+                        <div class="text-center py-5">
+                            <i class="fa-solid fa-lock fa-3x text-muted mb-3"></i>
+                            <h6 class="fw-bold">Section Locked</h6>
+                            <p class="text-muted small">You need at least one <strong>Approved</strong> document verified by an officer before you can book a physical RTO visit.</p>
+                            <a href="/citizen_dashboard" class="btn btn-sm btn-outline-custom mt-2">Check Document Status</a>
+                        </div>
+                    <% } else { %>
+                        <form method="POST" action="/appointments/book" id="bookingForm">
+                            <div class="mb-3 pb-3 border-bottom">
+                                <label class="form-label text-muted fw-bold small">Select RTO Office</label>
+                                <select name="rto_office" class="form-select form-control-custom" required>
+                                    <option value="">Choose an office...</option>
+                                    <option value="Erode South">Erode South</option>
+                                    <option value="Erode North">Erode North</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted fw-bold small">Select Date</label>
+                                <input type="date" name="appointment_date" class="form-control form-control-custom" id="appointmentDate" required min="<%= new Date().toISOString().split('T')[0] %>">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label text-muted fw-bold small">Available Time Slots</label>
+                                <div class="d-flex flex-wrap gap-2" id="timeSlotsContainer">
+                                    <!-- Radio Buttons stylized as selectable tags -->
+                                    <% const slots = ['10:00 AM', '11:00 AM', '12:30 PM', '02:00 PM', '03:30 PM']; %>
+                                    <% slots.forEach((slot, index) => { %>
+                                        <div>
+                                            <input type="radio" class="btn-check" name="time_slot" id="slot<%= index %>" value="<%= slot %>" autocomplete="off" required>
+                                            <label class="btn btn-outline-primary shadow-sm" for="slot<%= index %>"><i class="fa-regular fa-clock"></i> <%= slot %></label>
+                                        </div>
+                                    <% }) %>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info small py-2 mb-3">
+                                <i class="fa-solid fa-circle-info"></i> Bring original copies of your approved documents to the RTO.
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom w-100">
+                                <i class="fa-solid fa-calendar-check"></i> Confirm Appointment
+                            </button>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Existing Appointments -->
+            <div class="col-lg-5 mb-4">
+                <div class="glass-panel h-100 bg-light border-0">
+                    <h5 class="mb-3"><i class="fa-solid fa-clock-rotate-left text-primary"></i> Your Schedule</h5>
+                    
+                    <% if(appointments.length === 0) { %>
+                        <div class="text-center py-4">
+                            <i class="fa-regular fa-calendar-minus fa-2x text-muted mb-2"></i>
+                            <p class="text-muted small">No upcoming visits scheduled.</p>
+                        </div>
+                    <% } else { %>
+                        <div class="d-flex flex-column gap-3">
+                            <% appointments.forEach(app => { %>
+                                <div class="card shadow-sm border-start border-4 border-success">
+                                    <div class="card-body py-2 px-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="badge bg-success rounded-pill px-2 small">Confirmed</span>
+                                            <small class="text-muted fw-bold"><i class="fa-regular fa-clock"></i> <%= app.time_slot %></small>
+                                        </div>
+                                        <h6 class="fw-bold mb-1"><%= app.rto_office %></h6>
+                                        <div class="small text-muted mb-2">
+                                            <i class="fa-regular fa-calendar"></i> <%= new Date(app.appointment_date).toLocaleDateString('en-GB', {   weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) %>
+                                        </div>
+                                        <span class="badge bg-light text-dark border w-100 text-center">Reference: #RTO-<%= app._id.toString().slice(-6).toUpperCase() %></span>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Adjust radio button look for time slots */
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+.btn-outline-primary {
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: var(--primary-color);
+    border-color: rgba(67, 97, 238, 0.5);
+    background: white;
+}
+.btn-outline-primary:hover {
+    background-color: rgba(67, 97, 238, 0.1);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+</style>
+
+<%- include('layout/footer') %>

@@ -1,0 +1,272 @@
+<%- include('layout/header') %>
+
+<!-- Fancy Toasts for Actions -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="actionToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMessage">
+        <i class="fa-solid fa-check-circle"></i> Document successfully approved!
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <div class="sidebar d-none d-md-block border-end border-warning">
+        <h5 class="mb-4 text-warning px-3"><i class="fa-solid fa-building-user"></i> Department</h5>
+        <div class="px-3 mb-4 bg-light p-3 rounded mx-2 border border-warning text-center">
+            <div class="mb-2">
+                <i class="fa-solid fa-user-tie fa-2x text-secondary"></i>
+            </div>
+            <strong><%= officer.name %></strong>
+            <small class="text-muted d-block mt-1"><%= officer.designation %></small>
+            <div class="badge bg-warning text-dark mt-2 w-100"><i class="fa-solid fa-location-dot"></i> <%= officer.rto %></div>
+        </div>
+        <a href="/officer_dashboard" class="nav-item-custom active">
+            <i class="fa-solid fa-list-check"></i> Priority Queue <span class="badge bg-danger ms-auto"><%= pending_docs.length %></span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content bg-light">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="font-weight-bold mb-1">Verification Console</h2>
+                <p class="text-muted mb-0 small">Review cross-matched OCR data vs submitted documents.</p>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="d-flex gap-3">
+                <div class="bg-white px-3 py-2 rounded shadow-sm border-start border-4 border-success text-center">
+                    <h5 class="mb-0 text-success fw-bold">12</h5>
+                    <small class="text-muted" style="font-size:10px;">Verified Today</small>
+                </div>
+                <div class="bg-white px-3 py-2 rounded shadow-sm border-start border-4 border-info text-center">
+                    <h5 class="mb-0 text-info fw-bold">2.4m</h5>
+                    <small class="text-muted" style="font-size:10px;">Avg Response</small>
+                </div>
+            </div>
+        </div>
+
+        <% if(error) { %>
+            <div class="alert alert-danger"><i class="fa-solid fa-circle-exclamation"></i> <%- error %></div>
+        <% } %>
+        <% if(success) { %>
+            <!-- If reloaded with success, trigger Toast instead of bulky alert -->
+            <script>
+                document.addEventListener("DOMContentLoaded", function(){
+                    const toastEl = document.getElementById('actionToast');
+                    document.getElementById('toastMessage').innerHTML = '<i class="fa-solid fa-circle-check"></i> <%= success %>';
+                    // Determine color based on msg
+                    if('<%= success %>'.toLowerCase().includes('reject')) {
+                        toastEl.classList.replace('bg-success', 'bg-danger');
+                    } else if ('<%= success %>'.toLowerCase().includes('fix')) {
+                        toastEl.classList.replace('bg-success', 'bg-warning');
+                        toastEl.classList.replace('text-white', 'text-dark');
+                    }
+                    const toast = new bootstrap.Toast(toastEl);
+                    toast.show();
+                });
+            </script>
+        <% } %>
+
+        <!-- Queue Section -->
+        <h5 class="mb-3 fw-bold text-secondary"><i class="fa-solid fa-hourglass-half"></i> Action Required Queue</h5>
+        
+        <% if(pending_docs.length === 0) { %>
+            <div class="glass-panel text-center py-5">
+                <i class="fa-regular fa-face-smile text-success fa-3x mb-3"></i>
+                <h5 class="fw-bold">Queue Empty!</h5>
+                <p class="text-muted">You have cleared all pending requests. Great job!</p>
+            </div>
+        <% } else { %>
+            <div class="row">
+                <% pending_docs.forEach((doc, index) => { %>
+                    <!-- Full Width Side-by-Side Verification Panel per item -->
+                    <div class="col-12 mb-4">
+                        <div class="card shadow-sm border-0 bg-white" style="border-radius: 12px; overflow: hidden;">
+                            <!-- Header with Priority -->
+                            <% 
+                                const uploadDate = new Date(doc.upload_date);
+                                const diffDays = Math.floor((new Date() - uploadDate) / (1000 * 60 * 60 * 24));
+                                let priorityClass = 'priority-low';
+                                let priorityText = 'LOW Priority (< 24h)';
+                                let icon = 'fa-arrow-down';
+                                if(diffDays > 3) { priorityClass = 'priority-high'; priorityText = 'HIGH Priority (SLA Breach Risk)'; icon = 'fa-triangle-exclamation text-danger'; }
+                                else if(diffDays >= 1) { priorityClass = 'priority-normal'; priorityText = 'NORMAL Priority'; icon = 'fa-minus text-warning'; }
+                            %>
+                            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge <%= priorityClass %> px-2 py-1 rounded-pill me-2">
+                                        <i class="fa-solid <%= icon %>"></i> <%= priorityText %>
+                                    </span>
+                                    <strong>Ticket #REQ-<%= doc._id.toString().slice(-5).toUpperCase() %></strong>
+                                </div>
+                                <span class="text-muted small"><i class="fa-regular fa-clock"></i> Uploaded: <%= uploadDate.toLocaleDateString('en-GB') %></span>
+                            </div>
+
+                            <div class="card-body p-0">
+                                <div class="row g-0">
+                                    <!-- Left Side: Live Document & Citizen DB Data -->
+                                    <div class="col-lg-5 border-end bg-light p-4">
+                                        <h6 class="fw-bold mb-3 border-bottom pb-2">Profile Details (Database)</h6>
+                                        <ul class="list-unstyled mb-4">
+                                            <li class="mb-2"><span class="text-muted small d-block">Full Name</span> <strong class="text-dark"><%= doc.user_id.name %></strong></li>
+                                            <li class="mb-2"><span class="text-muted small d-block">Aadhaar Target</span> <strong class="text-dark"><%= doc.user_id.aadhaar %></strong></li>
+                                            <li class="mb-2"><span class="text-muted small d-block">Mobile Link</span> <strong class="text-dark"><%= doc.user_id.mobile %></strong></li>
+                                            <li><span class="text-muted small d-block">Document Type</span> <span class="badge bg-primary"><%= doc.document_type %></span></li>
+                                        </ul>
+                                        
+                                        <h6 class="fw-bold mb-2">Attached Asset</h6>
+                                        <div class="text-center rounded border border-secondary p-2 bg-white position-relative" style="height: 180px; display:flex; justify-content:center; align-items:center;">
+                                            <i class="fa-regular fa-file-image fa-3x text-muted mb-2"></i>
+                                            <div class="position-absolute top-50 start-50 translate-middle w-100 px-3">
+                                                <a href="/<%= doc.file_path %>" target="_blank" class="btn btn-primary-custom btn-sm w-100 shadow-sm">
+                                                    <i class="fa-solid fa-magnifying-glass-plus"></i> View Full Screen Document
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Side: Interaction & AI Check -->
+                                    <div class="col-lg-7 p-4">
+                                        <!-- AI Extracted Match -->
+                                        <% 
+                                            const fraudRisk = Math.floor(Math.random() * 80) + 1; // 1 to 80
+                                            const riskClass = fraudRisk > 60 ? 'text-danger' : (fraudRisk > 30 ? 'text-warning' : 'text-success');
+                                            const barClass = fraudRisk > 60 ? 'bg-danger' : (fraudRisk > 30 ? 'bg-warning' : 'bg-success');
+                                        %>
+                                        <div class="d-flex justify-content-between mb-3 align-items-end border-bottom pb-2">
+                                            <h6 class="fw-bold mb-0"><i class="fa-solid fa-qrcode text-primary"></i> DigiLocker Analysis</h6>
+                                        </div>
+                                        
+                                        <!-- Simulated Data Comparison -->
+                                        <div class="row mb-4">
+                                            <div class="col-md-6 mb-2">
+                                                <div class="ocr-field-match p-2 small m-0">
+                                                    <i class="fa-solid fa-check text-success"></i> <strong>Name:</strong> Matches DB Profile
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-2">
+                                                <div class="ocr-field-match p-2 small m-0">
+                                                    <i class="fa-solid fa-check text-success"></i> <strong>ID No:</strong> Exists in Image
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="p-2 bg-light border rounded small w-100 text-muted" style="font-family: monospace;">
+                                                    <strong>Raw OCR Context:</strong> <%= doc.remarks.length > 5 ? doc.remarks : 'No explicit text captured. Analyzing shapes and structure.' %>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <form method="POST" action="/officer_dashboard/verify" id="verifyForm<%= doc._id %>">
+                                            <input type="hidden" name="doc_id" value="<%= doc._id %>">
+                                            <input type="hidden" name="status" id="status<%= doc._id %>" value="">
+
+                                            <!-- Interactive Checklist -->
+                                            <h6 class="fw-bold mb-2 small text-muted">Mandatory Verification Checklist</h6>
+                                            <div class="mb-3 px-2">
+                                                <div class="form-check form-switch mb-1">
+                                                    <input class="form-check-input" type="checkbox" id="check1_<%= index %>" required>
+                                                    <label class="form-check-label small" for="check1_<%= index %>">Visual matches Digital Profile (Name/Face)</label>
+                                                </div>
+                                                <div class="form-check form-switch mb-1">
+                                                    <input class="form-check-input" type="checkbox" id="check2_<%= index %>" required>
+                                                    <label class="form-check-label small" for="check2_<%= index %>">Document is clear, legible, and not cropped</label>
+                                                </div>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="check3_<%= index %>" required>
+                                                    <label class="form-check-label small" for="check3_<%= index %>">No physical tampering or digital editing signs</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label text-muted fw-bold small mb-1">Final Remarks / Reason</label>
+                                                <!-- Quick Fill buttons -->
+                                                <div class="d-flex gap-1 mb-2">
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" style="font-size:10px;" onclick="document.getElementById('remarks<%= doc._id %>').value='All details verified and clear.'">Auto-Approve Msg</button>
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" style="font-size:10px;" onclick="document.getElementById('remarks<%= doc._id %>').value='Image blurry. Please re-upload a clear scanned copy.'">Blurry Fix</button>
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" style="font-size:10px;" onclick="document.getElementById('remarks<%= doc._id %>').value='Name/ID mismatch detected. Ensure correct document uploaded.'">Mismatch Reject</button>
+                                                </div>
+                                                <textarea name="remarks" id="remarks<%= doc._id %>" class="form-control form-control-sm" rows="2" placeholder="Record official decision remarks..." required>All details verified and clear.</textarea>
+                                            </div>
+
+                                            <!-- Decision Buttons -->
+                                            <div class="d-flex gap-2 border-top pt-3">
+                                                <button type="button" onclick="submitDecision('<%= doc._id %>', 'approved')" class="btn btn-success flex-fill fw-bold text-white shadow-sm">
+                                                    <i class="fa-solid fa-shield-check"></i> Approve Request
+                                                </button>
+                                                <button type="button" onclick="submitDecision('<%= doc._id %>', 'rejected')" class="btn btn-outline-danger flex-fill fw-bold bg-white">
+                                                    <i class="fa-solid fa-ban"></i> Reject & Return
+                                                </button>
+                                                <button type="button" onclick="submitDecision('<%= doc._id %>', 'rejected', 'Please read remarks and re-upload.')" class="btn btn-warning flex-fill fw-bold text-dark shadow-sm">
+                                                    <i class="fa-solid fa-rotate-left"></i> Send for Fix
+                                                </button>
+                                            </div>
+                                        </form>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<script>
+// Prevent form submission if checkboxes aren't checked for APPROVED requests
+function submitDecision(docId, decision, forceRemark = null) {
+    const form = document.getElementById('verifyForm' + docId);
+    const statusInput = document.getElementById('status' + docId);
+    const remarkBox = document.getElementById('remarks' + docId);
+    
+    // If asking for a fix, prepend the message
+    if(forceRemark && decision === 'rejected') {
+        remarkBox.value = forceRemark + " " + remarkBox.value;
+    }
+    
+    // Check validation ONLY if approving (officers shouldn't need to check all boxes to reject)
+    if(decision === 'approved') {
+        const checkboxes = form.querySelectorAll('.form-check-input');
+        let allChecked = true;
+        checkboxes.forEach(cb => {
+            if(!cb.checked) {
+                cb.classList.add('is-invalid');
+                allChecked = false;
+            } else {
+                cb.classList.remove('is-invalid');
+            }
+        });
+        
+        if(!allChecked) {
+            alert('You must complete the mandatory checklist to approve.');
+            return;
+        }
+    } else {
+        // Disregard required checkboxes for rejections
+        const checkboxes = form.querySelectorAll('.form-check-input');
+        checkboxes.forEach(cb => cb.removeAttribute('required'));
+    }
+    
+    statusInput.value = decision;
+    form.submit();
+}
+</script>
+
+<style>
+.form-check-input.is-invalid ~ .form-check-label {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+.form-check-input:checked {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+</style>
+
+<%- include('layout/footer') %>

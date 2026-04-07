@@ -1,0 +1,158 @@
+<%- include('layout/header') %>
+
+<div class="dashboard-wrapper">
+    <%- include('layout/sidebar', { activePage: 'dashboard' }) %>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="font-weight-bold mb-0">Welcome, <%= user.name %> 👋</h2>
+            <button class="btn btn-sm btn-outline-custom" data-bs-toggle="modal" data-bs-target="#notificationModal">
+                <i class="fa-regular fa-bell"></i> Notifications <span class="badge bg-danger ms-1">2</span>
+            </button>
+        </div>
+
+
+        <% if(typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-danger"><i class="fa-solid fa-circle-exclamation"></i> <%= error %></div>
+        <% } %>
+        <% if(typeof success !== 'undefined' && success) { %>
+            <div class="alert alert-success animate-fade-in"><i class="fa-solid fa-circle-check"></i> <%= success %></div>
+        <% } %>
+        <!-- Success Message Section -->
+        <div class="alert alert-success border-0 shadow-sm mb-4 animate-fade-in">
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-circle-check fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-0 fw-bold">Logged in Successfully!</h5>
+                    <p class="mb-0 small">Welcome back to your secure portal. Your session is active.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel mb-4 shadow-sm border-0">
+            <h4 class="fw-bold text-primary mb-4"><i class="fa-solid fa-road me-2"></i> Licence Application Process</h4>
+            
+            <div class="process-timeline px-4 py-3">
+                <!-- Step 1 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">1</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-file-arrow-up text-primary me-2"></i> Step 1 – Submit Documents</h5>
+                        <p class="text-muted mb-0">The applicant uploads the required documents for licence application through the portal. Secure your identity and eligibility with Aadhaar and other proofs.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">2</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-user-check text-info me-2"></i> Step 2 – Verification Officer Stage</h5>
+                        <p class="text-muted mb-0">The uploaded documents and DigiLocker scans are sent to the Verification Officer of your zone for thorough verification.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">3</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-calendar-days text-warning me-2"></i> Step 3 – Book Appointment Slot</h5>
+                        <p class="text-muted mb-0">Once the documents are verified, the applicant can book an available appointment slot at the RTO office for the physical test and biometrics.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">4</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-building-flag text-secondary me-2"></i> Step 4 – Visit RTO Office</h5>
+                        <p class="text-muted mb-0">The applicant visits the RTO office at the selected time for in-person verification and driving test (if required by the application type).</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="process-step mb-5 position-relative">
+                    <div class="step-number">5</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4">
+                        <h5 class="fw-bold mb-2"><i class="fa-solid fa-stamp text-primary me-2"></i> Step 5 – RTO Review</h5>
+                        <p class="text-muted mb-0">The RTO officer performs a final review of your on-site verification results and approves the license issuance.</p>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="process-step position-relative">
+                    <div class="step-number">6</div>
+                    <div class="card border-0 shadow-sm ps-5 py-3 pe-4 rounded-4 bg-light-success">
+                        <h5 class="fw-bold mb-2 text-success"><i class="fa-solid fa-id-card text-success me-2"></i> Step 6 – License Issued</h5>
+                        <p class="text-muted mb-0">After approval, the Driving License is generated in the system. You can download the digital copy and wait for the physical version.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guidance Alert -->
+        <div class="alert alert-info border-0 shadow-sm rounded-4 p-4 mb-4">
+            <h5 class="fw-bold"><i class="fa-solid fa-circle-question me-2"></i> Need Help?</h5>
+            <p class="mb-0">For any questions regarding document requirements or appointment scheduling, please visit our FAQ section or contact the support desk from your nearest RTO zone.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Simulated Notifications Modal -->
+<div class="modal fade" id="notificationModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-envelope-open-text text-primary"></i> Notification Center</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item p-3 border-start border-4 border-primary bg-light">
+            <div class="d-flex w-100 justify-content-between">
+              <h6 class="mb-1"><i class="fa-solid fa-mobile-retro"></i> SMS Alert</h6>
+              <small>Just now</small>
+            </div>
+            <p class="mb-1 small">Dear <%= user.name %>, welcome to Smart Parivahan. Your profile is active.</p>
+          </li>
+          <li class="list-group-item p-3 border-start border-4 border-info">
+            <div class="d-flex w-100 justify-content-between">
+              <h6 class="mb-1"><i class="fa-regular fa-envelope"></i> Email Notification</h6>
+              <small>2 hours ago</small>
+            </div>
+            <p class="mb-1 small">Account successfully created. Make sure to upload your Aadhaar card for quick verification.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<style>
+    .process-timeline {
+        border-left: 3px dashed #e2e8f0;
+        margin-left: 20px;
+    }
+    .process-step .step-number {
+        position: absolute;
+        left: -40px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 35px;
+        height: 35px;
+        background: var(--primary-color, #2563eb);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        z-index: 1;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .bg-light-success {
+        background-color: #f0fdf4 !important;
+        border-left: 4px solid #16a34a !important;
+    }
+</style>

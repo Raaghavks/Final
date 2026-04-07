@@ -1,0 +1,35 @@
+<%- include('layout/header') %>
+
+<div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 80vh; background: linear-gradient(135deg, #ffe0b2 0%, #ffccbc 50%, #f48fb1 100%); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 40px; margin: 20px;">
+    
+    <!-- Welcome Image Representation (Replicating Parivahan Banner) -->
+    <div class="mb-5 text-center position-relative" style="background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.8); border-radius: 16px; padding: 50px 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 900px;">
+        
+        <div class="row align-items-center">
+            <!-- Ministry Logo Section -->
+            <div class="col-md-3 text-center border-end border-2 border-dark">
+                <i class="fa-solid fa-landmark text-dark" style="font-size: 4rem;"></i>
+                <h6 class="mt-3 fw-bold text-dark mb-0">सत्यमेव जयते</h6>
+                <h5 class="fw-bold text-dark mb-0">MoRTH</h5>
+                <small class="text-dark d-block fw-bold" style="font-size: 0.75rem; line-height: 1.2;">Ministry of Road Transport<br>and Highways</small>
+            </div>
+            
+            <!-- Main Title Section -->
+            <div class="col-md-9 text-center">
+                <h1 style="font-size: 4rem; font-weight: 900; color: #000; letter-spacing: -1px; margin-bottom: 10px; font-family: 'Arial Black', sans-serif;">Parivahan Sewa</h1>
+                <h2 style="font-size: 5rem; font-weight: 900; color: #111; font-family: 'Times New Roman', serif; line-height: 1;">Vahan</h2>
+                <h3 style="font-size: 4.5rem; font-weight: bold; color: #111; font-family: 'Times New Roman', serif; margin-bottom: 20px; line-height: 1;">वाहन</h3>
+                
+                <hr style="width: 80%; margin: 20px auto; border-top: 3px solid #333; opacity: 1;">
+                <h4 style="font-size: 2rem; font-weight: 600; color: #111;">Vehicle Registration Services</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Proceed Button as requested -->
+    <a href="/citizen_dashboard" class="btn btn-dark btn-lg fw-bold" style="padding: 15px 60px; font-size: 1.4rem; border-radius: 50px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); transition: transform 0.2s;">
+        Click Here To View Your Dashboard <i class="fa-solid fa-arrow-right-to-bracket ms-2"></i>
+    </a>
+</div>
+
+<%- include('layout/footer') %>
